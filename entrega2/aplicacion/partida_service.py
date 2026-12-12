@@ -7,7 +7,6 @@ from dataclasses import dataclass
 
 from dominio.Tablero import Tablero
 
-
 # ---------------------------------------------------------------------------
 # Constantes para convertir la notación algebraica a coordenadas de matriz
 # ---------------------------------------------------------------------------
@@ -15,7 +14,6 @@ from dominio.Tablero import Tablero
 TAMANO_TABLERO: int = 8
 LETRAS_VALIDAS: str = "abcdefgh"
 NUMEROS_VALIDOS: str = "12345678"
-
 
 # ---------------------------------------------------------------------------
 # Dataclasses de resultado (agrupan datos relacionados de forma clara)
@@ -32,7 +30,6 @@ class ResultadoMovimiento:
     tablas: bool = False
     ganador: str | None = None
 
-
 @dataclass
 class ResultadoCarga:
     """Resultado devuelto tras intentar cargar una partida guardada."""
@@ -41,7 +38,6 @@ class ResultadoCarga:
     # "invalido" si el archivo tiene movimientos incorrectos,
     # "terminada" si la partida ya había concluido
     razon_fallo: str = ""
-
 
 # ---------------------------------------------------------------------------
 # Funciones auxiliares de parseo de notación algebraica
@@ -62,7 +58,6 @@ def f_validacion_casilla(casilla: str) -> bool:
         and casilla[1] in NUMEROS_VALIDOS
     )
 
-
 def f_conversion_coordenadas(casilla: str) -> tuple[int, int]:
     """
     Convierte una casilla en notación algebraica a coordenadas de matriz.
@@ -75,7 +70,6 @@ def f_conversion_coordenadas(casilla: str) -> tuple[int, int]:
     columna: int = LETRAS_VALIDAS.index(casilla[0])
     fila: int = TAMANO_TABLERO - int(casilla[1])
     return (fila, columna)
-
 
 def f_parsear_movimiento(
     entrada: str,
@@ -100,7 +94,6 @@ def f_parsear_movimiento(
         f_conversion_coordenadas(partes[0]),
         f_conversion_coordenadas(partes[1]),
     )
-
 
 # ---------------------------------------------------------------------------
 # Servicio de partida

@@ -9,3 +9,4 @@ from infraestructura.consola import f_ejecutar_bucle_principal
 
 if __name__ == "__main__":
     f_ejecutar_bucle_principal()
+    

@@ -6,7 +6,6 @@ if TYPE_CHECKING:
 
 from dominio.Pieza import Pieza
 
-
 class Caballo(Pieza):
     """Pieza que se mueve en forma de 'L' y puede saltar sobre otras piezas."""
 
