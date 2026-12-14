@@ -86,7 +86,9 @@ def f_parsear_movimiento(
     Parámetros:
         entrada: cadena con el movimiento, ej. 'e2 e4'.
     Devuelve:
-        Tupla con las coordenadas de origen y destino, o None si la entrada no es válida.
+        Tupla con las coordenadas de origen y destino.
+    Excepciones:
+    ValueError: Si la entrada no tiene exactamente dos partes o el formato es incorrecto.
     """
     partes: list[str] = entrada.strip().lower().split()
 

@@ -48,7 +48,10 @@ def f_exportar_historial_csv(movimientos: list[str], ruta: Path) -> None:
 def f_cargar_historial(ruta: Path) -> list[str]:
     """
     Lee los movimientos guardados en un fichero y los devuelve en una lista.
-
+    
+    Si el fichero no existe o hay un error de lectura, captura FileNotFoundError 
+    u OSError y devuelve una lista vacía.
+    
     Parámetros:
         ruta: ruta del archivo de texto con los movimientos guardados.
     Devuelve:
